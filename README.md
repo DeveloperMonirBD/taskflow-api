@@ -1,4 +1,3 @@
-
 ## Biome install & initialized
 
 - bun add -d -E @biomejs/biome
