@@ -1,8 +1,9 @@
 import cookieParser from "cookie-parser"
 import cors from "cors"
-import express from "express"
+import express, { type Request, type Response } from "express"
 
 import { userRoutes } from "./modules/user/user.routes"
+import { globalErrorHandler } from "./errors/globalErrorHandler"
 
 export const app = express()
 
@@ -17,3 +18,13 @@ app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
 app.use("/api/users", userRoutes)
+
+// Not Found Middleware
+app.use((_req: Request, res: Response) => {
+	res.status(404).json({
+		message: "Route not found",
+	})
+})
+
+// Global Error Handling Middleware
+app.use(globalErrorHandler)
