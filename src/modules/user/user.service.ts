@@ -1,6 +1,8 @@
-import type { NewUser } from "../../db/schema/users"
 import * as userRepository from "./user.repository"
-import type { CreateUserInputType, UpdateUserInputType } from "./user.validation"
+import type {
+	CreateUserInputType,
+	UpdateUserInputType,
+} from "./user.validation"
 
 export const getAllUsers = () => {
 	return userRepository.findAll()
@@ -21,7 +23,10 @@ export const createUser = async (payload: CreateUserInputType) => {
 	return { ok: true as const, data: user }
 }
 
-export const updateUser = async (id: number, payload: Partial<UpdateUserInputType>) => {
+export const updateUser = async (
+	id: number,
+	payload: Partial<UpdateUserInputType>,
+) => {
 	const existing = await userRepository.findById(id)
 
 	if (!existing) {
